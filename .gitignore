@@ -1,0 +1,26 @@
+# Dotfiles (local machine config/secrets)
+.*
+!.gitignore
+!.gitattributes
+!.editorconfig
+!.github/
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc.*
+
+# Virtual environments
+.venv/
+venv/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local credentials/tokens
+credentials.json
+token.json
