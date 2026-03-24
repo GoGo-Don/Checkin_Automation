@@ -3,7 +3,8 @@
 Env vars required:
 - AIRTABLE_TOKEN
 - AIRTABLE_BASE_ID
-- AIRTABLE_TABLE_PROJECT_MILESTONES
+- AIRTABLE_TABLE_PROJECTS
+- MENTOR_NAME
 """
 
 import os
@@ -16,11 +17,12 @@ load_dotenv()
 
 TOKEN = os.getenv("AIRTABLE_TOKEN")
 BASE_ID = os.getenv("AIRTABLE_BASE_ID")
-TABLE = os.getenv("AIRTABLE_TABLE_PROJECT_MILESTONES")
+TABLE = os.getenv("AIRTABLE_TABLE_PROJECTS")
+MENTOR_NAME = os.getenv("MENTOR_NAME", "")
 
 if not TOKEN or not BASE_ID or not TABLE:
     raise SystemExit(
-        "Missing env vars: AIRTABLE_TOKEN, AIRTABLE_BASE_ID, AIRTABLE_TABLE"
+        "Missing env vars: AIRTABLE_TOKEN, AIRTABLE_BASE_ID, AIRTABLE_TABLE_PROJECTS"
     )
 
 API_BASE = f"https://api.airtable.com/v0/{BASE_ID}/{TABLE}"

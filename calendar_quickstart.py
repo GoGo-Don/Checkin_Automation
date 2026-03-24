@@ -15,7 +15,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 # If modifying these scopes, delete the file token.json.
-SCOPES = ["https://www.googleapis.com/auth/calendar.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/calendar.events"]
 
 
 class CalendarClient:
@@ -83,6 +83,30 @@ class CalendarClient:
         except HttpError as error:
             print(f"An error occurred: {error}")
             return []
+
+    def get_event(self, event_id: str, calendar_id: str = "primary") -> dict | None:
+        """Fetch a single event by ID."""
+        if not self.service:
+            return None
+        try:
+            return self.service.events().get(calendarId=calendar_id, eventId=event_id).execute()
+        except HttpError as error:
+            print(f"An error occurred fetching event {event_id}: {error}")
+            return None
+
+    def patch_event_description(self, event_id: str, description: str, calendar_id: str = "primary"):
+        """Patch only the description field of a calendar event, without notifying invitees."""
+        if not self.service:
+            return
+        try:
+            self.service.events().patch(
+                calendarId=calendar_id,
+                eventId=event_id,
+                sendUpdates="none",
+                body={"description": description},
+            ).execute()
+        except HttpError as error:
+            print(f"An error occurred patching event {event_id}: {error}")
 
     def print_upcoming_events(self, n=10, calendar_id="primary"):
         """Print the next n upcoming events for a calendar."""

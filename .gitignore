@@ -24,3 +24,11 @@ venv/
 # Local credentials/tokens
 credentials.json
 token.json
+*_token.json
+*.json
+
+# Checkin data
+checkin_summaries/
+
+# Screenshots
+*.png
